@@ -64,7 +64,7 @@ function renderCatalogue(business, catalogue, state) {
         btn.textContent = "Added";
       });
       grid.append(el("article", { className: "card item" },
-        el("h3", { textContent: it.name }),
+        el("h2", { textContent: it.name }),
         el("p", { textContent: it.description || "" }),
         el("p", { className: "price", textContent: priceLabel(it, business.currency) }),
         el("p", { className: it.inStock ? "stock in" : "stock out", textContent: it.inStock ? "In stock" : "Out of stock" }),

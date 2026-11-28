@@ -16,7 +16,7 @@
 <body data-page="contact">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="index.html" data-bind="name">Business</a>
+    <a class="brand" href="index.html" data-bind="name">Riverbend Garden &amp; Hardware</a>
     <nav aria-label="Main">
       <a href="index.html">Home</a>
       <a href="catalogue.html">Catalogue</a>
@@ -32,7 +32,7 @@
         <label>Your name <input name="name" maxlength="80" required autocomplete="name"></label>
         <label>Date needed (optional) <input name="date" type="date"></label>
         <label>Message (optional) <textarea name="message" maxlength="500" rows="4"></textarea></label>
-        <ul id="errors" class="errors" role="alert"></ul>
+        <ul id="errors" class="errors" aria-live="assertive"></ul>
         <div class="row">
           <button type="submit" data-channel="whatsapp">Send on WhatsApp</button>
           <button type="submit" data-channel="email" class="secondary">Send by email</button>
@@ -42,11 +42,11 @@
     </section>
     <aside>
       <h2>Visit us</h2>
-      <p data-bind="address"></p>
+      <p data-bind="address">12 Example Road, Sampletown</p>
       <p><span id="open-status" class="status"></span></p>
       <table id="hours"><caption>Trading hours</caption></table>
     </aside>
   </main>
-  <footer class="site-footer"><p data-bind="notice" class="muted"></p><p class="muted"><a href="admin.html">Product editor</a></p></footer>
+  <footer class="site-footer"><p data-bind="notice" class="muted">Fictional demo business. Names, prices and contact details are placeholders.</p><p class="muted"><a href="admin.html">Product editor</a></p></footer>
 </body>
 </html>
