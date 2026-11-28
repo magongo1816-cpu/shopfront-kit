@@ -1,8 +1,8 @@
 # Shopfront Kit
 
-**Live demo:** https://OWNER.github.io/shopfront-kit/ (published by the Pages workflow on every push to `main`; placeholder link until the repo is pushed and Settings > Pages > Source is set to GitHub Actions).
+**Live demo:** https://magongo1816-cpu.github.io/shopfront-kit/ (published by the Pages workflow on every push to `main`).
 
-![CI](https://github.com/OWNER/shopfront-kit/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/magongo1816-cpu/shopfront-kit/actions/workflows/ci.yml/badge.svg)
 ![Lighthouse](https://img.shields.io/badge/Lighthouse-98--100%20in%20all%204%20categories-brightgreen)
 
 ## The problem it solves
@@ -145,6 +145,6 @@ MIT, see [LICENSE](LICENSE). The demo business, products and contact details are
 
 Built by Nkosingimele Magongo, a software engineering graduate based in South Africa, as part of my portfolio.
 
-- GitHub: https://github.com/OWNER
+- GitHub: https://github.com/magongo1816-cpu
 - LinkedIn: https://www.linkedin.com/in/nkosingimele-magongo-947272266/
 - More about the project history: [CHANGELOG.md](CHANGELOG.md) and what I would build next: [docs/ROADMAP.md](docs/ROADMAP.md)

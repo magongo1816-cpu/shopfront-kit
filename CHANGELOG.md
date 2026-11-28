@@ -16,4 +16,4 @@ First public release.
 - 46 Node tests and 5 Playwright browser tests
 - GitHub Pages deployment on every push to `main`; CI runs tests, browser tests and Lighthouse
 
-[1.0.0]: https://github.com/OWNER/shopfront-kit/releases/tag/v1.0.0
+[1.0.0]: https://github.com/magongo1816-cpu/shopfront-kit/releases/tag/v1.0.0
