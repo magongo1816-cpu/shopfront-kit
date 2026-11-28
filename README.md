@@ -1,5 +1,7 @@
 # Shopfront Kit
 
+**Live demo:** https://OWNER.github.io/shopfront-kit/ (published by the Pages workflow on every push to `main`; placeholder link until the repo is pushed and Settings > Pages > Source is set to GitHub Actions).
+
 ![CI](https://github.com/OWNER/shopfront-kit/actions/workflows/ci.yml/badge.svg)
 ![Lighthouse](https://img.shields.io/badge/Lighthouse-98--100%20in%20all%204%20categories-brightgreen)
 
@@ -8,8 +10,6 @@
 A small local shop usually has two bad options for a website: a social media page that is hard to search, or a custom site that costs thousands and that the owner cannot edit. Shopfront Kit is a third option. The owner edits two JSON files (business details and catalogue) and gets a fast, accessible site that works offline, installs on a phone like an app, and is hosted free on GitHub Pages. Visitors search the catalogue, build an enquiry list and send it to the shop on WhatsApp or by email. No database, no framework, no build step.
 
 The demo is filled with a fictional hardware and garden shop.
-
-**Live demo:** https://OWNER.github.io/shopfront-kit/ (published by the Pages workflow on every push to `main`; one-time setup is Settings > Pages > Source: GitHub Actions).
 
 ![Catalogue page](docs/catalogue.png)
 
@@ -125,6 +125,14 @@ browser-tests/            Playwright tests
 - The editor produces a file to commit; it does not publish by itself. That keeps the site free of any server or login.
 - The service worker caches a fixed list of files; if you add a page, add it to the list in `site/sw.js` and bump `VERSION`.
 
+## Demo logins and data
+
+There are no logins. The visitor pages are public by design, and the product editor (`admin.html`) needs no password because it cannot change the live site: it only produces a `catalogue.json` file that the owner commits. All shop details, products, prices and the WhatsApp number are fictional placeholders.
+
+## How I would scale this
+
+A static site on GitHub Pages or a CDN handles very large traffic for free, so the hosting side already scales. What would break first is the catalogue file: a few thousand products in one JSON file is slow to download and filter. I would split it into one file per category with pagination, and build a small search index in CI so the browser downloads only what it needs. For many shops I would turn the repo into a template with one repository or one build per shop, and replace the commit-a-file editor with a hosted admin behind a login that opens a pull request for the owner to approve.
+
 ## Tech
 
 HTML, CSS, JavaScript (ES modules), JSON, service worker and web manifest, Node.js test runner, Python Playwright, Lighthouse, GitHub Actions, GitHub Pages.
@@ -132,3 +140,11 @@ HTML, CSS, JavaScript (ES modules), JSON, service worker and web manifest, Node.
 ## Licence
 
 MIT, see [LICENSE](LICENSE). The demo business, products and contact details are fictional.
+
+## About
+
+Built by Nkosingimele Magongo, a software engineering graduate based in South Africa, as part of my portfolio.
+
+- GitHub: https://github.com/OWNER
+- LinkedIn: https://www.linkedin.com/in/nkosingimele-magongo-947272266/
+- More about the project history: [CHANGELOG.md](CHANGELOG.md) and what I would build next: [docs/ROADMAP.md](docs/ROADMAP.md)
