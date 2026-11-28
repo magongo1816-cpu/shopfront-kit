@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body data-page="catalogue">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" data-bind="name">Business</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="catalogue.html" aria-current="page">Catalogue</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="cart-link">Enquiry list (<span data-bind="cartCount">0</span>)</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Catalogue</h1>
+    <form id="filters" class="filters" role="search">
+      <label>Search <input type="search" name="query" placeholder="e.g. drill, soil, hire"></label>
+      <label>Category <select name="category"><option value="">All</option></select></label>
+      <label>Max price (R) <input type="number" name="maxPrice" min="0" step="50"></label>
+      <label>Sort
+        <select name="sort">
+          <option value="name">Name</option>
+          <option value="price-asc">Price, low to high</option>
+          <option value="price-desc">Price, high to low</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" name="inStockOnly"> In stock only</label>
+    </form>
+    <p id="result-count" role="status" aria-live="polite"></p>
+    <div id="items" class="grid"></div>
+  </main>
+  <footer class="site-footer"><p data-bind="address"></p><p data-bind="notice" class="muted"></p></footer>
+</body>
+</html>

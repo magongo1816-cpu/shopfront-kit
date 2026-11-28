@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body data-page="contact">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" data-bind="name">Business</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+      <a href="contact.html" class="cart-link">Enquiry list (<span data-bind="cartCount">0</span>)</a>
+    </nav>
+  </header>
+  <main id="main" class="two-col">
+    <section>
+      <h1>Send an enquiry</h1>
+      <div id="cart"></div>
+      <form id="enquiry" novalidate>
+        <label>Your name <input name="name" maxlength="80" required autocomplete="name"></label>
+        <label>Date needed (optional) <input name="date" type="date"></label>
+        <label>Message (optional) <textarea name="message" maxlength="500" rows="4"></textarea></label>
+        <ul id="errors" class="errors" role="alert"></ul>
+        <div class="row">
+          <button type="submit" data-channel="whatsapp">Send on WhatsApp</button>
+          <button type="submit" data-channel="email" class="secondary">Send by email</button>
+        </div>
+      </form>
+      <p class="muted">Nothing is stored on this website: your enquiry opens in WhatsApp or your email app for you to send.</p>
+    </section>
+    <aside>
+      <h2>Visit us</h2>
+      <p data-bind="address"></p>
+      <p><span id="open-status" class="status"></span></p>
+      <table id="hours"><caption>Trading hours</caption></table>
+    </aside>
+  </main>
+  <footer class="site-footer"><p data-bind="notice" class="muted"></p></footer>
+</body>
+</html>

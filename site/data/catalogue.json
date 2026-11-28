@@ -1,0 +1,24 @@
+{
+  "categories": [
+    { "id": "garden", "name": "Garden", "blurb": "Seeds, soil, hoses and hand tools" },
+    { "id": "power-tools", "name": "Power tools", "blurb": "Drills, sanders and saws to buy or hire" },
+    { "id": "paint", "name": "Paint", "blurb": "Interior and exterior paint and brushes" },
+    { "id": "hire", "name": "Tool hire", "blurb": "Bigger equipment by the day" }
+  ],
+  "items": [
+    { "id": "potting-soil-30l", "name": "Potting soil 30 L", "category": "garden", "price": 89.99, "unit": "per bag", "inStock": true, "tags": ["soil", "plants"], "description": "Ready-mixed soil for pots and seedlings." },
+    { "id": "garden-hose-20m", "name": "Garden hose 20 m", "category": "garden", "price": 249.0, "inStock": true, "tags": ["water"], "description": "Kink-resistant hose with fittings." },
+    { "id": "pruning-shears", "name": "Pruning shears", "category": "garden", "price": 159.5, "inStock": true, "tags": ["hand tool", "roses"], "description": "Bypass shears for stems up to 20 mm." },
+    { "id": "veg-seed-pack", "name": "Vegetable seed starter pack", "category": "garden", "price": 64.0, "inStock": false, "tags": ["seeds", "spinach", "tomato"], "description": "Spinach, tomato, carrot and beetroot seeds." },
+    { "id": "cordless-drill", "name": "Cordless drill 18 V", "category": "power-tools", "price": 1299.0, "inStock": true, "tags": ["drill", "battery"], "description": "Two batteries, charger and case included." },
+    { "id": "orbital-sander", "name": "Orbital sander", "category": "power-tools", "price": 749.0, "inStock": true, "tags": ["sanding", "wood"], "description": "125 mm pad with dust bag." },
+    { "id": "jigsaw", "name": "Jigsaw 650 W", "category": "power-tools", "price": 899.0, "inStock": false, "tags": ["saw", "wood"], "description": "Variable speed with three blades." },
+    { "id": "wall-paint-5l", "name": "Interior wall paint 5 L", "category": "paint", "price": 459.0, "unit": "per tin", "inStock": true, "tags": ["white", "matt"], "description": "Low-odour washable matt finish." },
+    { "id": "roof-paint-20l", "name": "Roof paint 20 L", "category": "paint", "price": 1650.0, "unit": "per tin", "inStock": true, "tags": ["exterior"], "description": "UV-resistant acrylic for metal and tiles." },
+    { "id": "brush-set", "name": "Paint brush set", "category": "paint", "price": 119.0, "inStock": true, "tags": ["brushes"], "description": "25, 50 and 75 mm brushes." },
+    { "id": "hire-lawnmower", "name": "Petrol lawnmower", "category": "hire", "price": 280.0, "unit": "per day", "inStock": true, "tags": ["grass", "garden"], "description": "Self-propelled with grass box." },
+    { "id": "hire-pressure-washer", "name": "Pressure washer", "category": "hire", "price": 320.0, "unit": "per day", "inStock": true, "tags": ["cleaning", "driveway"], "description": "Cleans paving, walls and vehicles." },
+    { "id": "hire-tile-cutter", "name": "Tile cutter", "category": "hire", "price": 210.0, "unit": "per day", "inStock": false, "tags": ["tiles"], "description": "Cuts tiles up to 600 mm." },
+    { "id": "hire-concrete-mixer", "name": "Concrete mixer", "category": "hire", "price": null, "unit": "per day", "inStock": true, "tags": ["building", "cement"], "description": "Electric 120 L drum. Ask about weekly rates." }
+  ]
+}

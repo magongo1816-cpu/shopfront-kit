@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loading...</title>
+  <meta name="description" content="Small business catalogue website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body data-page="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" data-bind="name">Business</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="cart-link">Enquiry list (<span data-bind="cartCount">0</span>)</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <h1 data-bind="name"></h1>
+      <p data-bind="tagline"></p>
+      <p><span id="open-status" class="status"></span></p>
+      <a class="button" href="catalogue.html">Browse the catalogue</a>
+    </section>
+    <section>
+      <h2>What we offer</h2>
+      <div id="category-cards" class="grid"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><p data-bind="address"></p><p data-bind="notice" class="muted"></p></footer>
+</body>
+</html>
