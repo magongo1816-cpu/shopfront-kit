@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product editor</title>
+  <meta name="description" content="Edit the product catalogue and export it as catalogue.json">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/admin.js"></script>
+</head>
+<body data-page="admin">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">Shop</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="admin.html" aria-current="page">Product editor</a>
+    </nav>
+  </header>
+  <main id="main">
+    <h1>Product editor</h1>
+    <div class="card notice">
+      <p><strong>How this works:</strong> changes are kept in this browser only. When you are happy, press
+        <em>Download catalogue.json</em>, replace <code>site/data/catalogue.json</code> in the repository with the downloaded file
+        and push. The site checks the file and goes live in about a minute.</p>
+      <p class="muted">This page cannot change the live site by itself, so it needs no password.</p>
+    </div>
+
+    <div class="row" role="toolbar" aria-label="Catalogue actions">
+      <button type="button" id="new-item">New item</button>
+      <button type="button" id="download">Download catalogue.json</button>
+      <button type="button" id="copy" class="secondary">Copy JSON</button>
+      <label class="button secondary file">Import a file<input type="file" id="import" accept="application/json,.json"></label>
+      <button type="button" id="reset" class="secondary">Discard my changes</button>
+    </div>
+    <p id="admin-status" role="status" aria-live="polite" class="muted"></p>
+
+    <div class="two-col">
+      <section aria-labelledby="items-heading">
+        <h2 id="items-heading">Items (<span id="item-count">0</span>)</h2>
+        <div class="table-wrap">
+          <table id="item-table">
+            <thead><tr><th scope="col">Name</th><th scope="col">Category</th><th scope="col">Price</th><th scope="col">Stock</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="form-heading">
+        <h2 id="form-heading">New item</h2>
+        <form id="item-form" novalidate>
+          <ul id="form-errors" class="errors" aria-live="assertive"></ul>
+          <label>Name <input name="name" required maxlength="80"></label>
+          <label>Id <input name="id" pattern="[a-z0-9-]+" aria-describedby="id-help"></label>
+          <p id="id-help" class="muted">Lowercase letters, digits and dashes. Leave empty to make one from the name.</p>
+          <label>Category <select name="category" required><option value="">Choose...</option></select></label>
+          <label>Price in rand <input name="price" inputmode="decimal" aria-describedby="price-help"></label>
+          <p id="price-help" class="muted">Leave empty for "Price on request".</p>
+          <label>Unit <input name="unit" placeholder="e.g. per day, per bag"></label>
+          <label class="check"><input type="checkbox" name="inStock" checked> In stock</label>
+          <label>Tags <input name="tags" placeholder="comma separated, e.g. garden, water"></label>
+          <label>Description <textarea name="description" rows="3"></textarea></label>
+          <div class="row">
+            <button type="submit" id="save">Add item</button>
+            <button type="button" id="cancel-edit" class="secondary" hidden>Cancel edit</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><p class="muted">Shopfront Kit product editor</p></footer>
+</body>
+</html>
