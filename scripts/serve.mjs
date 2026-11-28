@@ -3,6 +3,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 export const ROOT = resolve(fileURLToPath(new URL("../site", import.meta.url)));
 const TYPES = {
@@ -43,8 +44,15 @@ export function createSiteServer(root = ROOT) {
     }
     try {
       if (!(await stat(file)).isFile()) throw new Error("not a file");
-      const body = await readFile(file);
-      res.writeHead(200, { "Content-Type": TYPES[extname(file)] || "application/octet-stream" });
+      let body = await readFile(file);
+      const type = TYPES[extname(file)] || "application/octet-stream";
+      const headers = { "Content-Type": type, "Cache-Control": "no-cache", Vary: "Accept-Encoding" };
+      // Compress text like GitHub Pages does, so local Lighthouse runs are realistic.
+      if (/text|json|javascript|svg/.test(type) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
+        body = gzipSync(body);
+        headers["Content-Encoding"] = "gzip";
+      }
+      res.writeHead(200, headers);
       res.end(req.method === "HEAD" ? undefined : body);
     } catch {
       res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");

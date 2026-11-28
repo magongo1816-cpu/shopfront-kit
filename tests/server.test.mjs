@@ -44,3 +44,18 @@ test("path traversal is blocked", () => {
   assert.equal(resolvePath("/%E0%A4%A"), null);   // malformed encoding
   assert.ok(resolvePath("/data/catalogue.json").startsWith(ROOT));
 });
+
+test("text files are gzip-compressed when the browser asks, images are not", async () => {
+  const { request } = await import("node:http");
+  const get = (path, enc) => new Promise((resolve, reject) => {
+    request(`${base}${path}`, { headers: enc ? { "Accept-Encoding": enc } : {} }, (res) => {
+      res.resume();
+      res.on("end", () => resolve(res.headers));
+    }).on("error", reject).end();
+  });
+  assert.equal((await get("/assets/js/app.js", "gzip, br"))["content-encoding"], "gzip");
+  assert.equal((await get("/assets/js/app.js"))["content-encoding"], undefined);
+  assert.equal((await get("/icons/icon-192.png", "gzip"))["content-encoding"], undefined);
+  const page = await fetch(`${base}/index.html`);
+  assert.match(await page.text(), /<!doctype html>/, "fetch still decodes it");
+});
